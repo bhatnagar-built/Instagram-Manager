@@ -5,6 +5,7 @@ Automated content creation, linting, approval-queue, and Meta Graph API publishi
 ## Directory Layout
 
 - `AGENTS.md` — Core rules, quality gates, and safety boundaries.
+- `SETUP.md` — Complete step-by-step setup guide (Meta App, `.env`, Chrome DevTools, hosting, and publishing).
 - `.agents/skills/` — Local orchestrator skills (`ig-manager`, `ig-autopublish`).
 - `brand/` — Brand memory (`app-brief.md`, `voice.md`, `profile-audit.md`, `plan.md`, `swipe.md`, `log.md`).
 - `content/` — Drafted `reels/`, `carousels/` (HTML + 1080x1350 PNGs), `captions/`, and `stories/`.
