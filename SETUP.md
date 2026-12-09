@@ -1,159 +1,56 @@
-# Complete Setup Guide — `@bhatnagarbuilt` Instagram Social Media Manager
-
-End-to-end instructions and required configuration to set up, secure, and run this automated Instagram pipeline from scratch.
-
----
+# Setup Guide — Instagram Manager
 
 ## 1. Prerequisites
 
-- **OS:** macOS (required for the default Chrome path `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` in `scripts/render_carousel.py`).
-- **Python:** Python 3.10+ with Pillow (`pip install pillow`) for image verification.
-- **Git:** Configured with your GitHub account (`bhatnagar-built`).
-- **Global `ig-*` Skills:** Installed under `~/.gemini/config/skills/` (`ig-profile`, `ig-plan`, `ig-viral`, `ig-reel`, `ig-carousel`, `ig-caption`, `ig-story`, `ig-human`, `ig-comment`, `ig-reply`, `ig-dm`, `ig-repurpose`, `ig-audit`), plus local workspace skills in `.agents/skills/` (`ig-manager`, `ig-autopublish`).
-- **Instagram Account:** Switched to a **Professional account** (**Creator** or **Business**) in Instagram (`Settings -> Account type and tools -> Switch to professional account`).
+- **OS:** macOS (default Chrome path `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` in `scripts/render_carousel.py`).
+- **Python:** Python 3.10+ with Pillow (`pip install pillow`).
+- **Skills:** Global `ig-*` skills in `~/.gemini/config/skills/` (`ig-profile`, `ig-plan`, `ig-viral`, `ig-reel`, `ig-carousel`, `ig-caption`, `ig-story`, `ig-human`, `ig-comment`, `ig-reply`, `ig-dm`, `ig-repurpose`, `ig-audit`) and local skills in `.agents/skills/`.
+- **Instagram Account:** Switched to a **Professional account** (**Creator** or **Business**) under **Settings -> Account type and tools**.
 
 ---
 
-## 2. Repository & Secret Hygiene
+## 2. Configure `.env` Safely
 
-1. Clone or initialize the repository in your working directory:
-   ```bash
-   git clone https://github.com/bhatnagar-built/Instagram-Manager.git
-   cd Instagram-Manager
-   ```
-2. Create `.env` from `.env.example` and restrict permissions to owner-only:
-   ```bash
-   cp .env.example .env
-   chmod 600 .env
-   ```
-3. Confirm `.gitignore` excludes `.env` and `.env.local` before every commit:
-   ```bash
-   git status --short
-   ```
-   Never commit access tokens, App Secrets, or passwords into tracked files or `brand/` docs.
-
----
-
-## 3. Meta Developer App & Graph API Credentials (`.env`)
-
-### A. Register & Create the Meta App
-1. Sign into **Meta for Developers** (`https://developers.facebook.com/`) with a Facebook account and complete **Get Started -> Developer -> Complete Registration**.
-2. Go to **My Apps -> Create App**:
-   - **App name:** e.g., `bhatnagarbuilt`
-   - **Use cases:** Filter by **Content management** and select **Manage messaging & content on Instagram** (or **Other -> Business**).
-
-### B. Link a Business Portfolio & Instagram Account
-1. Open your app's **Use cases -> Manage messaging & content on Instagram -> Customize -> API setup with Unified login**.
-2. Click **`+ Business portfolio`** to create or select your Business Portfolio (e.g., `Bhatnagar Built`).
-3. In **Meta Business Suite (`business.facebook.com/settings`) -> Accounts -> Instagram accounts**, click **Add -> Connect your Instagram account** and sign into `@bhatnagarbuilt`.
-   - Note the `selected_asset_id` in the URL (`178414...`) — this is your `IG_USER_ID`.
-
-### C. Add Instagram Tester & Generate System User Token
-1. Under **1. Configure your app** (`API setup with Unified login`), click **Create new configuration** for **Instagram API (unified login)**.
-2. Under **2. Generate access tokens**, click **Roles** (or **App roles -> Roles -> Add people**), choose **Instagram Tester**, and add `@bhatnagarbuilt`.
-3. In Instagram Web (`https://www.instagram.com/accounts/manage_access/` -> **Tester invitations**), click **Accept** on the app invite.
-4. Back in **2. Generate access tokens**, generate your token with:
-   - `instagram_basic`
-   - `instagram_content_publish`
-   - `instagram_manage_comments`
-   - `instagram_manage_messages`
-
-### D. Fill `.env` and Verify
-Set the matching API base URL in `.env`:
-- **Unified Login / Facebook Login (`EAA...` tokens):**
-  ```env
-  IG_API_BASE=https://graph.facebook.com/v21.0
-  IG_USER_ID=<your_178414_instagram_id>
-  IG_ACCESS_TOKEN=<your_token>
-  MEDIA_PUBLIC_BASE_URL=<optional_https_base_url>
-  ```
-- **Instagram Login (`IGAA...` tokens):**
-  ```env
-  IG_API_BASE=https://graph.instagram.com/v21.0
-  IG_USER_ID=<your_ig_user_id>
-  IG_ACCESS_TOKEN=<your_token>
-  ```
-
-Verify connectivity:
 ```bash
-python3 scripts/publish.py check-auth
-```
-Expected output:
-```json
-Authenticated: {
-  "id": "17841461063642770",
-  "name": "Abhishek Bhatnagar",
-  "username": "bhatnagarbuilt"
-}
+cp .env.example .env
+chmod 600 .env
 ```
 
----
-
-## 4. Chrome DevTools MCP Setup (Optional for Live Browser Inspection)
-
-If you use the `chrome-devtools` MCP (`--autoConnect`) alongside your workspace:
-1. Open your main Google Chrome window and navigate to `chrome://inspect/#remote-debugging`.
-2. Check **Allow remote debugging for this browser instance**.
-3. On macOS, open **System Settings -> Privacy & Security -> Full Disk Access**, add your host app (**Antigravity** / terminal), and toggle it **ON** (prevents `EPERM` when reading `~/Library/Application Support/Google/Chrome/DevToolsActivePort`).
-4. Verify connection with the `list_pages` MCP tool.
-
-*(Security boundary: never automate password logins or bypass CAPTCHAs; use `scripts/publish.py` for publishing.)*
+Keep `.env` out of Git (already listed in `.gitignore`).
 
 ---
 
-## 5. Brand Memory & Content Pipeline
+## 3. Meta Developer App & Graph API Token
 
-Populate these workspace files before generating posts (`AGENTS.md` enforces reading them first):
-- `brand/app-brief.md` — App name (`CalStreak`), Play Store URL (`https://play.google.com/store/apps/details?id=com.abhishekbhatnagar.calstreak`), target audience, features, proof points, and search keywords.
-- `brand/voice.md` — Tone rules and banned phrases.
-- `brand/profile-audit.md` — Current 100-point profile score and bio/name copy.
-- `brand/plan.md` — Weekly posting cadence and 10-account engagement list.
-- `brand/swipe.md` — Niche outlier hooks (`ig-viral`).
-- `brand/log.md` — Published post history (prevents repeating themes within 14 days).
+1. Register at `https://developers.facebook.com/` (**Get Started -> Developer -> Complete Registration**).
+2. Go to **My Apps -> Create App** -> **Content management -> Manage messaging & content on Instagram** (or **Other -> Business**).
+3. Under **Use cases -> Customize -> API setup with Unified login**, click **`+ Business portfolio`** to link or create a Business Portfolio.
+4. In **Meta Business Suite -> Settings -> Accounts -> Instagram accounts**, connect your Instagram Professional account. Note `selected_asset_id` in the URL (`178414...`) — this is `IG_USER_ID`.
+5. Under **1. Configure your app**, click **Create new configuration**.
+6. Under **App roles -> Roles -> Add people**, add your account as an **Instagram Tester**, then accept the invite in Instagram (**Settings -> Website permissions -> Apps and websites -> Tester invitations**).
+7. Under **2. Generate access tokens**, generate a token with `instagram_basic`, `instagram_content_publish`, `instagram_manage_comments`, and `instagram_manage_messages`.
+8. Fill `.env` and verify:
+   - Use `IG_API_BASE=https://graph.facebook.com/v21.0` for Unified/Facebook Login tokens (`EAA...`).
+   - Use `IG_API_BASE=https://graph.instagram.com/v21.0` for Instagram Login tokens (`IGAA...`).
+   ```bash
+   python3 scripts/publish.py check-auth
+   ```
 
 ---
 
-## 6. Daily / Weekly Operating Workflow
+## 4. Chrome DevTools MCP (Optional Browser Inspection)
 
-1. **Draft & Lint (Quality Gate):**
-   ```bash
-   python3 scripts/lint_post.py caption content/captions/<slug>.txt --keywords "<kw1>,<kw2>" --strict
-   python3 scripts/lint_post.py reel content/reels/<slug>.txt --target 30 --strict
-   python3 scripts/lint_post.py text content/carousels/<slug>.md --strict
-   ```
-   `detect.py` must return `PASS` (overall 70+, no check under 55) and Reel hooks must score `50+` in `hookscore.py`.
+1. Open `chrome://inspect/#remote-debugging` in your main Chrome window and check **Allow remote debugging for this browser instance**.
+2. On macOS, grant your host app/IDE **System Settings -> Privacy & Security -> Full Disk Access** so `chrome-devtools` MCP (`--autoConnect`) can read `~/Library/Application Support/Google/Chrome/DevToolsActivePort`.
+3. Verify with `list_pages`.
 
-2. **Render Carousel Slides (`1080x1350`):**
-   ```bash
-   python3 scripts/render_carousel.py content/carousels/<slug>/deck.html
-   ```
+---
 
-3. **Host Media at Public `https://` URLs:**
-   Meta's Graph API fetches media over public HTTPS (`image/jpeg` `.jpg` for feed images/carousels, `.mp4` for Reels/Stories).
-   - Host assets on Cloudflare R2, AWS S3, Vercel Blob, or commit `.jpg`/`.mp4` assets to a public GitHub repo (`https://raw.githubusercontent.com/bhatnagar-built/Instagram-Manager/main/...`) and verify `HTTP/2 200` via `curl -sI <url>`.
+## 5. Content & Publishing Workflow
 
-4. **Queue, Approve, Dry-Run & Publish:**
-   ```bash
-   # Stage as draft
-   python3 scripts/publish.py add \
-     --id <slug> \
-     --type CAROUSEL \
-     --media https://.../slide-01.jpg https://.../slide-02.jpg \
-     --caption-file content/captions/<slug>.txt \
-     --pillar Opinion \
-     --hook "<short hook>"
-
-   # Approve immediately or schedule
-   python3 scripts/publish.py approve <slug> --at "2026-12-10T19:30:00+05:30"
-
-   # Mandatory dry-run before live publish
-   python3 scripts/publish.py run --id <slug> --dry-run
-
-   # Publish due approved/scheduled posts (appends to brand/log.md)
-   python3 scripts/publish.py run
-   ```
-
-5. **Run Test Suite:**
-   ```bash
-   python3 -m unittest discover -s tests -v
-   ```
+1. Fill in `brand/app-brief.md` and `brand/voice.md` for your business or product.
+2. Lint drafts with `scripts/lint_post.py --strict`.
+3. Render HTML carousels (`1080x1350` PNG + JPEG) with `scripts/render_carousel.py`.
+4. Host `.jpg` / `.mp4` assets on a public `https://` URL (Cloudflare R2, S3, Vercel Blob, or public repo raw URLs). Note: Meta's feed/carousel `image_url` requires **JPEG** (`.jpg`), not `.png`.
+5. Run `scripts/publish.py add` -> `approve` -> `run --dry-run` -> `run`.
+6. Run `python3 -m unittest discover -s tests -v`.

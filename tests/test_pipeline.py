@@ -167,8 +167,13 @@ class TestLintWrapper(unittest.TestCase):
             self.assertEqual(rc, 0)
 
     def test_count_slides_and_check_auth_fields(self) -> None:
-        deck = ROOT / "content" / "carousels" / "2026-12-10-why-calorie-apps-fail" / "deck.html"
-        self.assertEqual(render_carousel.count_slides(deck), 7)
+        with tempfile.TemporaryDirectory() as tmp:
+            deck = Path(tmp) / "deck.html"
+            deck.write_text(
+                '<section data-slide="1"></section><section data-slide="2"></section>',
+                encoding="utf-8",
+            )
+            self.assertEqual(render_carousel.count_slides(deck), 2)
 
         fb_client = publish.GraphApiClient(
             user_id="17841400000000000",

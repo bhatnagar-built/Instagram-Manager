@@ -1,12 +1,12 @@
-# Viral Hook Swipe File — @bhatnagarbuilt
+# Viral Hook Swipe File
 
 > Generated and updated monthly via `ig-viral` (`python3 ~/.gemini/config/skills/ig-viral/swipe.py captured.tsv --out brand/swipe.md`).
 > Ranked by **outlier multiple** (`views / account_median_views`), never raw follower counts.
 
 ## Target Accounts to Track (Pick 6-12)
 
-- **4 Direct** (indie app builders / Android devs showing apps): `[FILL IN]`
-- **4 Adjacent** (same target user as `<App Name>`, different product): `[FILL IN]`
+- **4 Direct** (same niche/product category): `[FILL IN]`
+- **4 Adjacent** (same audience, different product): `[FILL IN]`
 - **2-4 Outsized** (format & pacing inspiration only): `[FILL IN]`
 
 ## Captured Outliers

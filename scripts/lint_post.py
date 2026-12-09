@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified quality-gate runner for @bhatnagarbuilt Instagram drafts.
+"""Unified quality-gate runner for Instagram drafts.
 
 Wraps the installed global ig-* skill tools:
 - ig-human/humanize.py & ig-human/detect.py

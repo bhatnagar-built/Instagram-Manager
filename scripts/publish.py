@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Official Meta Instagram Graph API auto-publish pipeline for @bhatnagarbuilt.
+"""Official Meta Instagram Graph API auto-publish pipeline.
 
 Manages the local approval queue in queue/posts.json and publishes approved or
 due scheduled posts via the official Instagram Graph API. Never stores Instagram
@@ -446,7 +446,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     """Build CLI parser."""
-    parser = argparse.ArgumentParser(description="Manage and auto-publish @bhatnagarbuilt Instagram queue.")
+    parser = argparse.ArgumentParser(description="Manage and auto-publish an Instagram content queue.")
     parser.add_argument("--queue", default=str(DEFAULT_QUEUE_PATH), help="Path to queue JSON file")
     parser.add_argument("--log", default=str(DEFAULT_LOG_PATH), help="Path to brand/log.md")
     sub = parser.add_subparsers(dest="command", required=True)
