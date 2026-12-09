@@ -1,6 +1,6 @@
 # @bhatnagarbuilt — Instagram Social Media Manager
 
-Automated content creation, linting, approval-queue, and Meta Graph API publishing workspace for Abhishek Bhatnagar (`@bhatnagarbuilt`) and **CalStreak** (`com.abhishekbhatnagar.calstreak`).
+Automated content creation, linting, approval-queue, and Meta Graph API publishing workspace for your Instagram account Automation. 
 
 ## Directory Layout
 
