@@ -1,0 +1,11 @@
+Most calorie apps lose you before day 5. Building an Android app showed me why.
+
+I don't think willpower is the problem. Logging lunch shouldn't feel like doing taxes on your phone.
+
+When I started building CalStreak as an indie developer, I kept noticing the same pattern in almost every calorie tracker on Google Play. You open it to log an apple, and 3 screens get in your way. Banners pop up. Paywalls block the back button. By Thursday night, you're tired of tapping 12 times just to log dinner, so you quit.
+
+Consistency beats perfect math. A rough streak you actually keep for 30 days does way more than 4 days of weighing every drop of oil.
+
+Grab CalStreak from the link in my bio if you want something faster.
+
+#CalStreak #CalorieTracker #AndroidDev

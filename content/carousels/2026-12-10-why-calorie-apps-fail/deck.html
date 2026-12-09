@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Why calorie apps fail — @bhatnagarbuilt</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #131922;
+      --border: #212a36;
+      --text: #f3f4f6;
+      --muted: #9aa4b2;
+      --accent: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #05070a;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 32px 0;
+    }
+
+    body.single-slide {
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    body.single-slide .deck {
+      padding: 0;
+      gap: 0;
+      display: block;
+    }
+
+    body.single-slide .slide {
+      display: none;
+    }
+
+    body.single-slide .slide.active {
+      display: flex;
+    }
+
+    .slide {
+      width: 1080px;
+      height: 1350px;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(52, 211, 153, 0.08), transparent 42%),
+        linear-gradient(180deg, #0e131b 0%, #0b0f15 100%);
+      padding: 136px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 52px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 28px;
+      pointer-events: none;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    .tag {
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .counter {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .body {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .cover-title {
+      font-size: 104px;
+      line-height: 1.04;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .cover-title .accent {
+      color: var(--accent);
+    }
+
+    .cover-sub {
+      font-size: 44px;
+      line-height: 1.35;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    h2 {
+      font-size: 72px;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .rule {
+      width: 88px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    p {
+      font-size: 42px;
+      line-height: 1.44;
+      font-weight: 450;
+      color: #d7dde6;
+    }
+
+    .recap-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .recap-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      font-size: 40px;
+      line-height: 1.38;
+      color: #e5e9f0;
+      font-weight: 500;
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      margin-top: 18px;
+      border-radius: 4px;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 16px 28px;
+      border-radius: 14px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--accent);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 32px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .swipe {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <section class="slide" data-slide="1">
+      <div class="top-bar">
+        <span class="tag">Android Dev Notes</span>
+        <span class="counter">1 / 7</span>
+      </div>
+      <div class="body">
+        <h1 class="cover-title">Why calorie apps <span class="accent">fail</span></h1>
+        <div class="rule"></div>
+        <p class="cover-sub">It's rarely your willpower.</p>
+      </div>
+      <div class="bottom-bar">
+        <span>@bhatnagarbuilt</span>
+        <span class="swipe">Swipe &rarr;</span>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="2">
+      <div class="top-bar">
+        <span class="tag">The Real Problem</span>
+        <span class="counter">2 / 7</span>
+      </div>
+      <div class="body">
+        <h2>Most people quit tracking by day 5.</h2>
+        <div class="rule"></div>
+        <p>Not because food got harder. Because logging dinner takes 12 taps when you're hungry and tired.</p>
+      </div>
+      <div class="bottom-bar">
+        <span>@bhatnagarbuilt</span>
+        <span class="swipe">&rarr;</span>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3">
+      <div class="top-bar">
+        <span class="tag">01 / Friction</span>
+        <span class="counter">3 / 7</span>
+      </div>
+      <div class="body">
+        <h2>Precision turns into homework</h2>
+        <div class="rule"></div>
+        <p>Weighing every gram of oil feels fine on Monday. By Thursday night, you skip dinner logging altogether.</p>
+      </div>
+      <div class="bottom-bar">
+        <span>@bhatnagarbuilt</span>
+        <span class="swipe">&rarr;</span>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="4">
+      <div class="top-bar">
+        <span class="tag">02 / Bloat</span>
+        <span class="counter">4 / 7</span>
+      </div>
+      <div class="body">
+        <h2>Bloat kills the habit</h2>
+        <div class="rule"></div>
+        <p>Too many Android trackers hit you with banners, pop-ups, and 40 charts before you log 1 apple.</p>
+      </div>
+      <div class="bottom-bar">
+        <span>@bhatnagarbuilt</span>
+        <span class="swipe">&rarr;</span>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="5">
+      <div class="top-bar">
+        <span class="tag">03 / Consistency</span>
+        <span class="counter">5 / 7</span>
+      </div>
+      <div class="body">
+        <h2>Streaks beat perfect math</h2>
+        <div class="rule"></div>
+        <p>I built CalStreak around one rule. Keeping a 30-day streak at 90% accuracy beats 4 days of strict math followed by quitting.</p>
+      </div>
+      <div class="bottom-bar">
+        <span>@bhatnagarbuilt</span>
+        <span class="swipe">&rarr;</span>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="6">
+      <div class="top-bar">
+        <span class="tag">Recap</span>
+        <span class="counter">6 / 7</span>
+      </div>
+      <div class="body">
+        <h2>What actually sticks</h2>
+        <div class="rule"></div>
+        <ul class="recap-list">
+          <li><span class="dot"></span><span>Cut every screen before meal 1</span></li>
+          <li><span class="dot"></span><span>Log fast instead of chasing gram-level perfection every single night</span></li>
+          <li><span class="dot"></span><span>Protect your daily streak</span></li>
+        </ul>
+      </div>
+      <div class="bottom-bar">
+        <span>@bhatnagarbuilt</span>
+        <span class="swipe">&rarr;</span>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="7">
+      <div class="top-bar">
+        <span class="tag">CalStreak</span>
+        <span class="counter">7 / 7</span>
+      </div>
+      <div class="body">
+        <span class="pill">ANDROID · GOOGLE PLAY</span>
+        <h2>Try CalStreak on Google Play</h2>
+        <div class="rule"></div>
+        <p>Link in my bio to grab the Android app.</p>
+      </div>
+      <div class="bottom-bar">
+        <span>@bhatnagarbuilt</span>
+        <span class="swipe">Link in bio</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const slideNum = params.get("slide");
+    if (slideNum) {
+      document.body.classList.add("single-slide");
+      const target = document.querySelector(`.slide[data-slide="${slideNum}"]`);
+      if (target) target.classList.add("active");
+    }
+  </script>
+</body>
+</html>
