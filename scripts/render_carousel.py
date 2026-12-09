@@ -69,8 +69,19 @@ def render_deck(
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )
+            save_jpeg_copy(out_png)
             rendered.append(out_png)
     return rendered
+
+
+def save_jpeg_copy(png_path: Path, *, quality: int = 95) -> Path:
+    """Convert a rendered PNG slide into a JPEG sibling for Meta Graph API ingestion."""
+    from PIL import Image
+
+    jpg_path = png_path.with_suffix(".jpg")
+    with Image.open(png_path) as img:
+        img.convert("RGB").save(jpg_path, format="JPEG", quality=quality, optimize=True)
+    return jpg_path
 
 
 def build_parser() -> argparse.ArgumentParser:
