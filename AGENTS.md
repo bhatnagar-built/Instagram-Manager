@@ -30,6 +30,7 @@ Your job is to plan, research, write, quality-check, queue, and auto-publish Ins
    - Profile conversion & bio fixes: `ig-profile`
    - Viral niche research: `ig-viral`
    - Reel scripts & hooks: `ig-reel`
+   - Single-prompt vertical Reel generation (TTS + Remotion + publish): `reel-studio`
    - 1080x1350 HTML-to-image carousels: `ig-carousel`
    - Captions & search keywords: `ig-caption`
    - Daily story sequences: `ig-story`
